@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Iowan Old Style", "Baskerville", "Times New Roman", serif;
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-paper: #fff8fb;
+  --color-ink: #352c3a;
+  --color-muted: #766879;
+  --color-line: #cdb4db;
+  --color-clay: #ffafcc;
+  --color-blush: #ffc8dd;
+  --color-sage: #bde0fe;
+  --color-night: #352c3a;
+}
+
+@layer base {
+  :root {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background: var(--color-paper);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-width: 320px;
+    margin: 0;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    color: var(--color-paper);
+    background: var(--color-clay);
+  }
+}
+
+@layer components {
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: var(--color-muted);
+    font-size: 0.67rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .eyebrow::before {
+    width: 1.75rem;
+    height: 1px;
+    content: "";
+    background: currentColor;
+  }
+
+  .display-title {
+    max-width: 12ch;
+    font-family: var(--font-display);
+    font-size: clamp(3.8rem, 10vw, 8.6rem);
+    font-weight: 400;
+    letter-spacing: -0.075em;
+    line-height: 0.87;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.9rem, 6vw, 5.8rem);
+    font-weight: 400;
+    letter-spacing: -0.065em;
+    line-height: 0.92;
+  }
+
+  .arrow-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: gap 180ms ease;
+  }
+
+  .arrow-link:hover {
+    gap: 1rem;
+  }
+
+  .arrow-link svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .scene-shadow {
+    box-shadow: 0 1.5rem 4rem rgb(43 39 32 / 8%);
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(1.4rem);
+    transition: opacity 700ms ease, transform 700ms ease;
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
